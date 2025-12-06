@@ -1,0 +1,56 @@
+# -------------------------
+# PYTHON
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# VS Code settings
+.vscode/
+*.code-workspace
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# STREAMLIT
+# -------------------------
+.streamlit/
+
+# -------------------------
+# MODEL FILES
+# We do NOT push heavy model binaries to GitHub
+# -------------------------
+model_files/
+*.caffemodel
+*.prototxt
+
+# -------------------------
+# SNAPSHOTS (generated at runtime)
+# -------------------------
+snapshots/
+
+# -------------------------
+# LOGS / Temp files
+# -------------------------
+*.log
+*.tmp
+
+# -------------------------
+# ENV Files
+# -------------------------
+*.env
+.env.*
+
+# -------------------------
+# Python build artifacts
+# -------------------------
+build/
+dist/
