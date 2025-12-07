@@ -120,8 +120,8 @@
 ## 👤 Author
 
 <p align="center">
-  <a href="https://github.com/your-username">
-    <img src="https://img.shields.io/badge/GitHub-your%20username-blue?style=flat-square&logo=github">
+  <a href="https://github.com/shaurya-tiwari">
+    <img src="https://img.shields.io/badge/GitHub-shaurya%20tiwari-blue?style=flat-square&logo=github">
   </a>
 </p>
 
