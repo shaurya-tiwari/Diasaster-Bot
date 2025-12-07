@@ -1,116 +1,130 @@
-🚨 Disaster-Rescue Robot — Live Human Detection (Streamlit + ESP32-CAM)
-This project uses an ESP32-CAM robot to stream live video into a Streamlit dashboard, where a MobileNet-SSD model detects humans trapped in debris or disaster zones.
+<h1 align="center">🚨 Disaster-Rescue Robot — Live Human Detection (Streamlit + ESP32-CAM)</h1>
 
-⚡ Robot streams → Streamlit receives → Model detects → Alerts trigger + snapshots saved.
+<p align="center">
+  <i>ESP32-CAM streams live video to Streamlit dashboard with MobileNet-SSD human detection for disaster zones.<br>
+  <b>Robot streams → Streamlit receives → AI detects humans → Alerts + snapshots saved!</b>
+  </i>
+</p>
 
-🛠 Requirements
-Python 3.8+
+<p align="center">
+  <img src="https://img.shields.io/badge/Backend-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit">
+  <img src="https://img.shields.io/badge/AI-MobileNet%20SSD-27338e?style=for-the-badge&logo=opencv">
+  <img src="https://img.shields.io/badge/Hardware-ESP32%20CAM-red?style=for-the-badge&logo=esp32">
+  <img src="https://img.shields.io/badge/MQTT-Paho%20MQTT-0078D4?style=for-the-badge&logo=mqtt">
+  <img src="https://img.shields.io/badge/Offline-Setup-brightgreen?style=for-the-badge">
+</p>
 
-ESP32-CAM module
+---
 
-Windows / macOS / Linux
+## ✨ Features
 
-Stable internet (only for first setup)
+- 🚨 <b>Real-time human detection:</b> MobileNet-SSD identifies trapped humans in disaster debris.
+- 📹 <b>Live ESP32-CAM streaming:</b> Direct video feed to Streamlit dashboard.
+- 🔔 <b>Automatic alerts:</b> Snapshots saved when humans detected in /snapshots folder.
+- 🌐 <b>MQTT communication:</b> Reliable robot-to-dashboard data transfer.
+- 📱 <b>Cross-platform:</b> Works on Windows, macOS, Linux.
 
-📁 Project Structure
-Disaster Bot/
-│
-├── app.py
-├── detector.py
-├── video.py
-├── ui.py
-├── utils.py
-├── mqtt_client.py
-├── download_models.py
-│
-├── model_files/ # Place your model files here
-├── snapshots/ # Saved alert images
-├── requirements.txt
-└── README.md
+---
 
-🚀 How To Run the Project (Windows PowerShell)
-Follow these steps exactly.
+<h2 align="center">📁 Project Structure</h2>
+<div align="left">
 
-1️⃣ Allow PowerShell to run scripts (one-time)
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  <br>
+ Disaster Bot/<br>
+├── app.py <br>
+├── detector.py<br>
+├── video.py<br>
+├── ui.py<br>
+├── utils.py<br>
+├── mqtt_client.py<br>
+├── download_models.py<br>
+├── model_files/ # Place your model files here<br>
+├── snapshots/ # Saved alert images<br>
+├── requirements.txt<br>
+└── README.md<br>
+</div>
 
-2️⃣ Create Virtual Environment
-python -m venv venv
+---
 
-3️⃣ Activate the Virtual Environment
-venv\Scripts\Activate.ps1
+## 🛠️ Tech Stack
 
-You should now see something like:
-(venv) PS C:\Users\shaurya\Desktop\Code\Disaster Bot>
+<table>
+  <tr>
+    <td><strong>Dashboard</strong></td>
+    <td>Streamlit (Python)</td>
+  </tr>
+  <tr>
+    <td><strong>AI Detection</strong></td>
+    <td>MobileNet-SSD (OpenCV DNN)</td>
+  </tr>
+  <tr>
+    <td><strong>Robot Hardware</strong></td>
+    <td>ESP32-CAM Module</td>
+  </tr>
+  <tr>
+    <td><strong>Communication</strong></td>
+    <td>Paho MQTT Client</td>
+  </tr>
+  <tr>
+    <td><strong>Video Processing</strong></td>
+    <td>OpenCV-Python</td>
+  </tr>
+</table>
 
-4️⃣ Install All Required Packages
-pip install -r requirements.txt
+---
 
-This installs:
+## 🚀 Getting Started (Windows PowerShell)
 
-streamlit
+<ol>
+  <li><b>Enable PowerShell scripts (one-time):</b>
+    <pre>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</pre>
+  </li>
+  <li><b>Create virtual environment:</b>
+    <pre>python -m venv venv</pre>
+  </li>
+  <li><b>Activate environment:</b>
+    <pre>venv\Scripts\Activate.ps1</pre>
+  </li>
+  <li><b>Install dependencies:</b>
+    <pre>pip install -r requirements.txt</pre>
+  </li>
+  <li><b><b>Download model files (CRITICAL):</b></b><br>
+    Get from: <a href="https://drive.google.com/drive/folders/1zAvhq4Vo3-Q12XPxfwtJkJi9QzbyK6fc?usp=sharing">Google Drive</a><br>
+    Place <e>MobileNetSSD_deploy.prototxt</code> and de>MobileNetSSD_deploy.caffemodel</code> in de>model_files/</code>
+  </li>
+  <li><b>Run Streamlit app:</b>
+    <pre>streamlit run app.py</pre>
+  </li>
+  <li><b>Open browser:</b> http://localhost:8501
+  </li>
+</ol>
 
-opencv-python
+---
 
-numpy
+## 🎮 Usage Instructions
 
-paho-mqtt
+1. Enter ESP32-CAM stream URL: de>http://192.168.4.1:81/stream</code>
+2. Set resolution: 320x240 (recommended)
+3. Select MobileNet-SSD detector
+4. Click **Start Detection**
+5. Watch live stream + human detection
+6. Alerts auto-save snapshots to de>/snapshots</code>
 
-5️⃣ Download the Model Files (IMPORTANT)
-The MobileNet-SSD model is large and not stored in GitHub.
-Download both files from Google Drive:
+**ESP32 Troubleshooting:**
+- Ensure ESP32 & PC on same WiFi
+- Verify IP from Serial Monitor
+- Test stream URL in browser first
 
-Model download folder:
-https://drive.google.com/drive/folders/1zAvhq4Vo3-Q12XPxfwtJkJi9QzbyK6fc?usp=sharing
+---
 
-Download:
+## 👤 Author
 
-MobileNetSSD_deploy.prototxt
+<p align="center">
+  <a href="https://github.com/your-username">
+    <img src="https://img.shields.io/badge/GitHub-your%20username-blue?style=flat-square&logo=github">
+  </a>
+</p>
 
-MobileNetSSD_deploy.caffemodel
+---
 
-Place them into:
-Disaster Bot/model_files/
-
-Your final folder should look like:
-
-model_files/
-MobileNetSSD_deploy.prototxt
-MobileNetSSD_deploy.caffemodel
-
-6️⃣ Run the Streamlit App
-streamlit run app.py
-
-Open the URL shown in terminal (usually http://localhost:8501).
-
-🎮 Using the App
-Enter your ESP32-CAM stream URL, e.g.
-http://192.168.4.1:81/stream
-
-Set display resolution (320x240 recommended)
-
-Choose MobileNet-SSD
-
-Click Start Detection
-
-Robot stream appears + human detection activates
-
-Alerts automatically save snapshots in /snapshots
-
-📝 Notes
-model_files/ is ignored in Git — teammates must download models manually.
-
-If ESP32 stream does not load:
-
-Check ESP & PC are on same WiFi network
-
-Confirm the ESP IP address from Serial Monitor
-
-Try opening the stream URL in browser first
-
-🧑‍💻 Quick Developer Commands
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-streamlit run app.py
+<p align="center"><i>⭐ Star the repo! Contributions welcome — help improve disaster response tech! [web:1][web:21][web:6]</i></p>
